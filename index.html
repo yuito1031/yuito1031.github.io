@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Atelier Note - 多機能デジタルノート</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="manifest" href="/manifest.json">
   <style>
     /* ==========================================================================
        基本リセット＆デザイン変数（温かみのあるアイボリー＆スレート基調）
@@ -2281,6 +2283,18 @@
       }
 
       window.addEventListener('DOMContentLoaded', initApp);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load',
+          () => {
+            navigator.serviceWorker.register('/service-worker.js').then(
+              (reg) => console.log('Service Worker 登録成功:', reg.scope)
+            ).catch(
+              (err) => console.error('Service Worker 登録失敗:', err)
+            );
+          }
+        );
+      }
     })();
   </script>
 </body>
